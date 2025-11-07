@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import styles from "./App.module.css";
 
@@ -21,13 +20,18 @@ export default function App() {
   };
 
   const totalVotes = votes.good + votes.neutral + votes.bad;
+  const positiveRate = totalVotes > 0 ? Math.round((votes.good / totalVotes) * 100) : 0;
   const canReset = totalVotes > 0;
 
   return (
     <div className={styles.app}>
       <CafeInfo />
       <VoteOptions onVote={handleVote} onReset={handleReset} canReset={canReset} />
-      {totalVotes > 0 ? <VoteStats votes={votes} /> : <Notification />}
+      {totalVotes > 0 ? (
+        <VoteStats votes={votes} totalVotes={totalVotes} positiveRate={positiveRate} />
+      ) : (
+        <Notification />
+      )}
     </div>
   );
 }
